@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class TreeGenerator : MonoBehaviour
 {
     private string tree;
-    [SerializeField] private string axiom = "B";
+    [SerializeField] private string axiom = "FB";
     [SerializeField] private int iterations;
     Stack<PushPopHelper> stack = new Stack<PushPopHelper>();
     private PushPopHelper helper;
@@ -38,6 +38,7 @@ public class TreeGenerator : MonoBehaviour
         }
     }
 
+    // {BUGS} --- Rebuilds the tree if a value changes in the inspector.
     void OnValidate()
     {
         RebuildTree();
@@ -59,6 +60,9 @@ public class TreeGenerator : MonoBehaviour
         CreateMesh();
     }
 
+
+
+    // {BUGS} --- Ensures that the GameObject has a MeshFilter and MeshRenderer component, and assigns a default material if none is present.
     void EnsureMeshComponents()
     {
         meshFilter = GetComponent<MeshFilter>();
@@ -110,10 +114,11 @@ public class TreeGenerator : MonoBehaviour
 
 
 
+    // {STEP 2} --- Then, the algorithm to drive the turtle and create mesh lines
     void CreateMesh()
     {
         EnsureMeshComponents();
-        LineList.Clear();
+        LineList.Clear(); // Ensure working from a clean slate each time the mesh is created
         Vector3 initialPosition = transform.position;
         foreach (char j in tree)
         {
