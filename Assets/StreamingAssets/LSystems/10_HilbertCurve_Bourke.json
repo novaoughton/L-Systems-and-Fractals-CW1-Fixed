@@ -1,0 +1,19 @@
+{
+    "name": "Hilbert curve (Bourke)",
+    "axiom": "X",
+    "productions": [
+        {
+            "predecessor": "X",
+            "successor": "+YF-XFX-FY+"
+        },
+        {
+            "predecessor": "Y",
+            "successor": "-XF+YFY+FX-"
+        }
+    ],
+    "iterations": 5,
+    "angle": 90.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Bourke, L-System User Notes (1991), paulbourke.net/fractals/lsys"
+}

@@ -1,0 +1,19 @@
+{
+    "name": "My first prototype tree",
+    "axiom": "FB",
+    "productions": [
+        {
+            "predecessor": "F",
+            "successor": "FF"
+        },
+        {
+            "predecessor": "B",
+            "successor": "[+FB][-FB]"
+        }
+    ],
+    "iterations": 4,
+    "angle": 20.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "My first prototype (this project)"
+}

@@ -1,0 +1,19 @@
+{
+    "name": "Islands and lakes: ABOP Fig. 1.8",
+    "axiom": "F+F+F+F",
+    "productions": [
+        {
+            "predecessor": "F",
+            "successor": "F+f-FF+F+FF+Ff+FF-f+FF-F-FF-Ff-FFF"
+        },
+        {
+            "predecessor": "f",
+            "successor": "ffffff"
+        }
+    ],
+    "iterations": 2,
+    "angle": 90.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants (1990), Fig. 1.8"
+}

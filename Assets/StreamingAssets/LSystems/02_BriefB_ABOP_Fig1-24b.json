@@ -1,0 +1,15 @@
+{
+    "name": "Brief (b): ABOP Fig. 1.24b",
+    "axiom": "F",
+    "productions": [
+        {
+            "predecessor": "F",
+            "successor": "F[+F]F[-F][F]"
+        }
+    ],
+    "iterations": 5,
+    "angle": 20.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants (1990), Fig. 1.24b"
+}

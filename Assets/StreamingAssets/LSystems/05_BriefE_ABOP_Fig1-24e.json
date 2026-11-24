@@ -1,0 +1,19 @@
+{
+    "name": "Brief (e): ABOP Fig. 1.24e",
+    "axiom": "X",
+    "productions": [
+        {
+            "predecessor": "X",
+            "successor": "F[+X][-X]FX"
+        },
+        {
+            "predecessor": "F",
+            "successor": "FF"
+        }
+    ],
+    "iterations": 7,
+    "angle": 25.7,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants (1990), Fig. 1.24e"
+}

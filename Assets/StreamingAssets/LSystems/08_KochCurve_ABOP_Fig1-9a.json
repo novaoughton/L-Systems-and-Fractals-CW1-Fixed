@@ -1,0 +1,15 @@
+{
+    "name": "Koch curve: ABOP Fig. 1.9a",
+    "axiom": "F-F-F-F",
+    "productions": [
+        {
+            "predecessor": "F",
+            "successor": "FF-F-F-F-F-F+F"
+        }
+    ],
+    "iterations": 4,
+    "angle": 90.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants (1990), Fig. 1.9a"
+}

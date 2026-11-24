@@ -1,0 +1,19 @@
+{
+    "name": "Dragon curve (Bourke; ABOP Fig. 1.10a)",
+    "axiom": "FX",
+    "productions": [
+        {
+            "predecessor": "X",
+            "successor": "X+YF+"
+        },
+        {
+            "predecessor": "Y",
+            "successor": "-FX-Y"
+        }
+    ],
+    "iterations": 10,
+    "angle": 90.0,
+    "length": 1.0,
+    "lengthScale": 1.0,
+    "source": "P. Bourke, L-System User Notes (1991), paulbourke.net/fractals/lsys; edge-rewriting version in Prusinkiewicz & Lindenmayer (1990), Fig. 1.10a"
+}
