@@ -299,6 +299,8 @@ GameObject:
   - component: {fileID: 550347074}
   - component: {fileID: 550347077}
   - component: {fileID: 550347076}
+  - component: {fileID: 550347079}
+  - component: {fileID: 550347078}
   m_Layer: 0
   m_Name: TreeGenerator
   m_TagString: Untagged
@@ -320,14 +322,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TreeGenerator
   definition:
     name: New L-System
-    axiom: F
+    axiom: FB
     productions:
     - predecessor: F
-      successor: 'FF-[-F+F+F]+[+F-F-F]'
-    iterations: 4
+      successor: FF
+    - predecessor: B
+      successor: '[+FB][-FB]'
+    iterations: 2
     angle: 22.5
     length: 1
-    lengthScale: 1
+    lengthScale: 0.7
     source: 
 --- !u!4 &550347075
 Transform:
@@ -340,7 +344,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -401,6 +405,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 550347073}
   m_Mesh: {fileID: 0}
+--- !u!114 &550347078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 550347073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 527c19e7170b249fbb35d0cc977e9cb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LSystems.LSystemHud
+  generator: {fileID: 0}
+  hotkeys: {fileID: 0}
+  visible: 1
+  fontSize: 16
+--- !u!114 &550347079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 550347073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a5fe4b29335746cbbb90e8dbe3d370b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LSystems.LSystemHotkeys
+  presetFiles:
+  - 01_BriefA_ABOP_Fig1-24a.json
+  - 02_BriefB_ABOP_Fig1-24b.json
+  - 03_BriefC_ABOP_Fig1-24c.json
+  - 04_BriefD_ABOP_Fig1-24d.json
+  - 05_BriefE_ABOP_Fig1-24e.json
+  - 06_BriefF_ABOP_Fig1-24f.json
+  - 07_IslandsAndLakes_ABOP_Fig1-8.json
+  - 08_KochCurve_ABOP_Fig1-9a.json
+  - 09_DragonCurve_Bourke.json
+  - 10_HilbertCurve_Bourke.json
+  loadFirstPresetOnStart: 1
+  angleStep: 2.5
+  lengthFactor: 1.1
+  lengthScaleStep: 0.05
+  maxIterations: 20
 --- !u!1 &1870903823
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,6 +460,8 @@ GameObject:
   - component: {fileID: 1870903826}
   - component: {fileID: 1870903825}
   - component: {fileID: 1870903824}
+  - component: {fileID: 1870903827}
+  - component: {fileID: 1870903828}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -487,12 +537,70 @@ Transform:
   m_GameObject: {fileID: 1870903823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1870903827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870903823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!114 &1870903828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870903823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db1600e6398140d1a2c1f2fcc5a78ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LSystems.CameraFramer
+  target: {fileID: 0}
+  margin: 1.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
